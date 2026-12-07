@@ -150,7 +150,7 @@ dialog .actions a.alt:hover{background:color-mix(in srgb,var(--group,var(--prima
 .card .body{padding:9px 11px;min-width:0}.title{font-size:15px}.week{padding-top:8px}
 .playlists{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.playlists a{white-space:nowrap}}
 /* mobiel: periode, knoppen (scrollen), venues (scrollen), zoeken */
-@media (max-width:700px){.hwrap{display:flex;flex-direction:column;align-items:stretch}.hwrap>.chips,.hwrap>nav.groups,.hwrap>.brand{flex:none;flex-basis:auto}.brand{align-self:flex-start}.bar{display:contents}
+@media (max-width:700px){.hwrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch}html,body{overflow-x:hidden}.hwrap>.chips,.hwrap>nav.groups,.hwrap>.brand{flex:none;flex-basis:auto}.brand{align-self:flex-start}.bar{display:contents}
 .brand{order:-1}nav.groups{order:0;scrollbar-width:none}
 .weeklabel{order:1;min-width:0;text-align:left;font-size:16px;padding:12px 0 0}
 .controls{order:2;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
