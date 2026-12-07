@@ -93,7 +93,10 @@ dialog .also{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--
 dialog .artist .name{display:inline-flex;align-items:center;gap:6px}dialog .artist{border-top-color:var(--soft)}
 dialog .none{font-size:13px;color:var(--muted);margin-top:4px}
 dialog .actions{display:flex;gap:8px;margin-top:14px}
-dialog .actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:11px;border-radius:7px;background:var(--primary);color:#fff}
+dialog .actions{flex-wrap:wrap}
+dialog .actions a{flex:1;min-width:180px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:11px;border-radius:7px;background:var(--primary);color:#fff;border:1.5px solid var(--primary)}
+dialog .actions a.alt{background:transparent;color:var(--head);border-color:var(--group,var(--primary))}
+dialog .actions a.alt:hover{background:color-mix(in srgb,var(--group,var(--primary)) 12%,transparent)}
 
 .viewtoggle{display:flex;gap:6px}
 .controls{display:contents}
