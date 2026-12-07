@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang='nl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Playlists · Live in Amsterdam</title><style>
+:root{--bg:#fafaff;--panel:#ffffff;--ink:#30343f;--head:#240b5e;--primary:#3a0ca3;--accent:#7209b7;
+--pink:#f72585;--magenta:#b5179e;--blue:#4361ee;--sky:#4cc9f0;
+--soft:#e4d9ff;--soft2:#d4c3ff;--muted:#6b6f80;--line:#e8e3f7;
+--shadow:0 1px 2px rgba(58,12,163,.06),0 8px 22px rgba(58,12,163,.08)}
+.search:focus{outline:2px solid #d4c3ff;border-color:var(--blue)}
+header.top::after{content:"";display:block;height:3px;background:linear-gradient(90deg,#f72585,#b5179e 18%,#7209b7 35%,#480ca8 52%,#3f37c9 66%,#4361ee 80%,#4cc9f0)}
+nav.groups a.on .gic{color:var(--group,var(--accent))}
+*{box-sizing:border-box}
+.ic{display:inline-flex;width:1em;height:1em;flex:none;vertical-align:-.17em}.ic svg{width:100%;height:100%}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 74%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line)}
+.wrap{max-width:1500px;margin:0 auto;padding:0 20px}
+nav.groups{display:flex;gap:2px;overflow-x:auto;padding-top:10px}
+nav.groups a{padding:10px 14px;text-decoration:none;color:var(--muted);font-weight:650;border-bottom:3px solid transparent;white-space:nowrap}
+nav.groups a.on{color:var(--head);border-bottom-color:var(--group,var(--primary))}
+nav.groups a{display:inline-flex;align-items:center}
+nav.groups a .gic{display:inline-flex;margin-right:7px;font-size:16px;color:var(--muted)}nav.groups a.on .gic{color:var(--group,var(--head))}nav.groups a span{font-weight:400;font-size:12px;margin-left:5px;opacity:.8}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 0}
+.weeknav{display:flex;align-items:stretch;gap:6px}
+.weeknav #prev,.weeknav #next{justify-content:center;min-width:38px}
+.weeknav button,.chip{border:1.5px solid var(--primary);background:transparent;color:var(--head);border-radius:7px;padding:6px 11px;font:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.weeknav button:hover:not(:disabled){background:var(--soft)}
+#now.on{background:var(--primary);color:#fff}
+.weeknav button:disabled{opacity:.35;cursor:default}
+.weeklabel{font-weight:750;font-size:16px;min-width:230px;text-align:center;color:var(--head)}
+.searchwrap{flex:1;min-width:180px;max-width:320px;position:relative;display:flex;align-items:center}
+.searchwrap .ic{position:absolute;left:11px;color:var(--muted)}
+.searchhint{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;text-align:left;
+  border:1px solid var(--soft2);background:var(--panel);color:var(--head);border-radius:7px;padding:7px 10px;font:inherit;font-size:13px;
+  box-shadow:0 6px 18px rgba(36,11,94,.12);cursor:pointer;flex-direction:column;align-items:flex-start;gap:2px;line-height:1.45}
+.searchhint[hidden]{display:none}
+.searchhint .where{color:var(--muted);font-size:12px}
+.searchhint kbd{font:inherit;font-size:11px;font-weight:700;border:1px solid var(--soft2);border-bottom-width:2px;border-radius:4px;padding:1px 5px;color:var(--primary)}
+.searchhint.none{cursor:default;color:var(--muted)}
+.search{width:100%;border:1px solid var(--soft2);background:var(--panel);color:var(--ink);border-radius:7px;padding:8px 12px 8px 34px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
+.chip{font-size:13px;padding:4px 10px;border-color:var(--c);color:var(--head)}
+.chip:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.chip.on{background:var(--c);color:var(--fg)}
+nav.groups a.nohit{opacity:.4}
+.chipreset{border:none;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:4px 6px}
+.playlists{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.playlists a{font-size:12px;font-weight:650;text-decoration:none;padding:5px 10px;border-radius:6px;background:transparent;border:1.5px solid var(--c,var(--primary));color:var(--head);display:inline-flex;align-items:center;gap:6px}
+.playlists a:hover{background:color-mix(in srgb,var(--c,var(--primary)) 14%,transparent)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:16px 0 60px}
+.week.weekend{grid-template-columns:repeat(3,minmax(0,1fr))}
+.week.weekend .day .cards{display:flex;flex-direction:column;gap:10px}
+.week.weekend .card{display:flex;align-items:stretch;margin-bottom:0}
+.week.weekend .card .img{width:42%;max-width:190px;flex:none;aspect-ratio:auto;min-height:120px}
+.week.weekend .card .img .so{top:auto;bottom:6px;right:auto;left:6px;font-size:10px}
+.week.weekend .card .body{padding:10px 12px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.week.weekend .tracksline{font-weight:600}
+.week.weekend .card .when{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.day{background:var(--day,#f0ecfc);border-radius:12px;padding:10px 10px 2px;border:1px solid var(--line)}
+.day.today{background:var(--todaybg,#f7e9fb);border:2px solid var(--group,var(--pink))}
+.day h2{margin:0 0 10px;padding:0 2px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--soft2)}
+.day.today h2{color:var(--head)}.day.today h2::after{content:"vandaag";font-size:11px;background:var(--group,var(--pink));color:#fff;padding:1px 7px;border-radius:4px;letter-spacing:0}
+.day .empty{color:var(--muted);font-size:13px;padding:6px 2px 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px;cursor:pointer;transition:transform .12s ease}
+.card:hover{transform:translateY(-2px)}
+.img{position:relative;aspect-ratio:16/10;background:var(--line) center/cover no-repeat}
+.img .ph{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px;color:#fff;font-weight:800;font-size:18px;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.img .time{position:absolute;top:8px;left:8px;background:rgba(36,11,94,.85);color:#fff;font-size:12px;font-weight:700;padding:3px 7px;border-radius:4px;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:4px}
+.img .so{position:absolute;bottom:8px;left:8px;background:var(--magenta);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;display:inline-flex;align-items:center;gap:4px}
+.body{padding:10px 12px 12px}
+.venue{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;margin-bottom:6px;background:transparent;border:1.5px solid var(--c);color:var(--t)}
+.venue .ic{color:var(--c)}
+.title{font-weight:700;font-size:14px;color:var(--head);line-height:1.25;margin-bottom:4px;overflow-wrap:anywhere}
+.who{font-size:12px;color:var(--muted);overflow-wrap:anywhere;display:flex;gap:5px;align-items:flex-start;margin-top:3px}
+.who .ic{margin-top:1px}.who.tracksline{color:var(--blue);font-weight:700}
+.who b{color:var(--accent);font-weight:700}
+.day h2{color:var(--muted)}
+.noresult{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+dialog{border:none;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(36,11,94,.35)}
+dialog::backdrop{background:rgba(36,11,94,.45)}
+dialog .img{aspect-ratio:16/9}dialog .img .ph{font-size:26px}
+dialog .close{position:absolute;top:10px;right:10px;border:none;display:flex;align-items:center;justify-content:center;border-radius:8px !important;background:rgba(36,11,94,.85);color:#fff;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+dialog .content{padding:16px 20px 20px}
+dialog h3{margin:4px 0 2px;font-size:22px;line-height:1.2;color:var(--head)}
+dialog .meta{color:var(--muted);margin-bottom:12px}
+dialog .artist{border-top:1px solid var(--line);padding:10px 0}
+dialog .artist .name{font-weight:700}dialog .artist .sup{color:var(--muted);font-size:12px;margin-left:6px}
+dialog .tracks{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+dialog .tracks a{display:flex;align-items:center;gap:10px;text-decoration:none;padding:4px;border-radius:8px}
+dialog .tracks a:hover{background:var(--soft)}
+dialog .tracks img,dialog .tracks .noimg{width:40px;height:40px;border-radius:4px;object-fit:cover;background:var(--line);flex:none}
+dialog .tracks .tname{display:inline-flex;align-items:center;gap:8px;flex:1;min-width:0}dialog .tracks .tname .ic{color:var(--accent)}
+dialog .tracks a > .ic{color:var(--muted);opacity:0;transition:opacity .1s}dialog .tracks a:hover > .ic{opacity:1}
+dialog .meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}dialog .meta span{display:inline-flex;align-items:center;gap:5px}
+dialog .meta .soldtxt{color:var(--magenta);font-weight:700}
+dialog .also{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin:-4px 0 10px}
+dialog .artist .name{display:inline-flex;align-items:center;gap:6px}dialog .artist{border-top-color:var(--soft)}
+dialog .none{font-size:13px;color:var(--muted);margin-top:4px}
+dialog .actions{display:flex;gap:8px;margin-top:14px}
+dialog .actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:11px;border-radius:7px;background:var(--primary);color:#fff}
+
+.viewtoggle{display:flex;gap:6px}
+.controls{display:contents}
+.plpage{padding:22px 20px 60px}.plpage h1{color:var(--head);font-size:24px;margin:0 0 4px}
+.plpage .intro{color:var(--muted);margin:0 0 22px;max-width:640px}
+.plpage h2{display:flex;align-items:center;gap:8px;color:var(--head);font-size:17px;margin:26px 0 10px}
+.plpage h2 .ic{color:var(--gc,var(--group))}
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.plcard{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 14px 12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.plcard h3{margin:0;font-size:16px;color:var(--head);display:flex;align-items:center;gap:7px}
+.plcard h3 .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.plcard .meta{font-size:12px;color:var(--muted)}
+.plcard .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.plbtn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;text-decoration:none;padding:6px 10px;border-radius:7px;border:1.5px solid var(--c);color:var(--head)}
+.plbtn:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.plbtn.off{border-style:dashed;color:var(--muted);border-color:var(--line);cursor:default}
+.plcard.total{border-top-color:var(--group)}.plcard.total .plbtn{--c:var(--group)}
+.viewtoggle button{border:1.5px solid var(--primary);background:transparent;color:var(--head);font:inherit;font-weight:650;padding:6px 12px;border-radius:7px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.viewtoggle button:hover{background:var(--soft)}
+.viewtoggle button.on{background:var(--primary);color:#fff}
+.monthview{padding:16px 0 60px}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.mhead{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 4px 4px}
+.mday{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:118px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mday.other{background:transparent;border-style:dashed;opacity:.5}
+.mday.today{background:var(--todaybg,#f7e9fb);outline:2px solid var(--group,var(--pink));outline-offset:-1px}
+.mnum{align-self:flex-start;border:none;background:none;font:inherit;font-weight:800;color:var(--head);cursor:pointer;padding:1px 4px;border-radius:6px}
+.mnum:hover{background:var(--soft)}.mnum .mdow{display:none}
+.mday.today .mnum{background:var(--group,var(--pink));color:#fff}.mday.today .mnum .mdow{color:#fff;opacity:.85}
+.mitem{display:flex;gap:6px;align-items:center;border-left:3px solid;border-radius:6px;padding:3px 4px;cursor:pointer;background:var(--bg);min-width:0}
+.mitem:hover{background:var(--soft)}
+.mitem .thumb{width:26px;height:26px;border-radius:4px;flex:none;background:center/cover no-repeat}
+.mtext{display:flex;flex-wrap:wrap;column-gap:5px;font-size:12px;line-height:1.2;min-width:0}
+.mtime{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.mtitle{font-weight:600;color:var(--head);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.mvenue{display:none}
+.mitem.soldout .mtitle{}.mitem .ic{color:var(--magenta)}
+@media (max-width:1100px){.week,.week.weekend{grid-template-columns:1fr}.day .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.card{margin-bottom:0}.day{margin-bottom:10px;padding-bottom:10px}}
+@media (max-width:700px){.day.emptyday{display:none}
+.month{grid-template-columns:1fr;gap:8px}.mhead,.mday.other,.mday.emptyday{display:none}
+.mday{min-height:0}.mnum .mdow{display:inline;text-transform:uppercase;font-size:12px;color:var(--muted)}
+.mitem{padding:6px}.mitem .thumb{width:44px;height:44px}.mtext{font-size:14px}.mvenue{display:block;flex-basis:100%;font-size:12px;font-weight:600}
+.mtitle{white-space:normal}header.top{position:static}.day .cards{grid-template-columns:1fr;gap:8px}
+.card{display:flex;align-items:stretch}.card .img{width:116px;flex:none;aspect-ratio:auto;min-height:96px}
+.card .img .ph{font-size:13px;padding:8px}.card .img .so{top:auto;bottom:6px;right:auto;left:6px;font-size:10px}
+.card .body{padding:9px 11px;min-width:0}.title{font-size:15px}.week{padding-top:8px}
+.playlists{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.playlists a{white-space:nowrap}}
+/* mobiel: periode, knoppen (scrollen), venues (scrollen), zoeken */
+@media (max-width:700px){.hwrap{display:flex;flex-direction:column}.bar{display:contents}
+nav.groups{order:0;scrollbar-width:none}
+.weeklabel{order:1;min-width:0;text-align:left;font-size:16px;padding:12px 0 0}
+.controls{order:2;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
+.controls::-webkit-scrollbar,.chips::-webkit-scrollbar,nav.groups::-webkit-scrollbar{display:none}
+.controls .weeknav,.controls .viewtoggle{flex:none}.controls button{white-space:nowrap}
+.chips{order:3;flex-wrap:nowrap;overflow-x:auto;padding:0 12px 8px;margin:0 -12px;scrollbar-width:none}
+.chip{flex:none;white-space:nowrap}
+.searchwrap{order:4;max-width:none;width:100%;flex:none;margin:2px 0 12px}}
+@media (max-width:520px){.wrap{padding:0 12px}}
+:root{--bg:#fdf8fb;--day:#f9e6f0;--line:#f1dbe7;--group:#f72585;--todaybg:#fbe0ee}</style></head><body data-page='playlists.html'><header class='top'><div class='wrap hwrap'><nav class='groups'><a href='muziekpodia.html' class=''><b class='gic'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='3' width='14' height='18' rx='2'/><circle cx='12' cy='14' r='3.5'/><circle cx='12' cy='7.5' r='1.3'/></svg></span></b>Muziekpodia<span>316</span></a><a href='grote-zalen.html' class=''><b class='gic'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20V10l8-5 8 5v10M4 20h16'/></svg></span></b>Grote zalen<span>69</span></a><a href='clubs.html' class=''><b class='gic'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 6c.4 3.3 2.7 5.6 6 6-3.3.4-5.6 2.7-6 6-.4-3.3-2.7-5.6-6-6 3.3-.4 5.6-2.7 6-6z'/><path d='M18 2.5c.2 1.4 1.1 2.3 2.5 2.5-1.4.2-2.3 1.1-2.5 2.5-.2-1.4-1.1-2.3-2.5-2.5 1.4-.2 2.3-1.1 2.5-2.5z'/><path d='M18.5 15.5c.15 1 .85 1.85 2 2-1.15.15-1.85 1-2 2-.15-1-.85-1.85-2-2 1.15-.15 1.85-1 2-2z'/></svg></span></b>Clubs<span>45</span></a><a href='kleine-podia.html' class=''><b class='gic'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 17V5l9-2v12'/><circle cx='7.5' cy='17.5' r='2.5'/><circle cx='16.5' cy='15.5' r='2.5'/></svg></span></b>Kleine podia<span>136</span></a><a href='playlists.html' class='on'><b class='gic'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 6h12M4 11h12M4 16h7'/><path d='M19 15.5V7.5l2.5-.8'/><circle cx='17' cy='15.5' r='2'/></svg></span></b>Playlists<span>0</span></a></nav></div></header><main class='wrap plpage'><h1>Playlists</h1><p class='intro'>Per podium de bekendste nummers van de artiesten die er binnenkort spelen. De lijsten worden dagelijks bijgewerkt met nieuwe, afgelaste en verzette optredens.</p><h2><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 6h12M4 11h12M4 16h7'/><path d='M19 15.5V7.5l2.5-.8'/><circle cx='17' cy='15.5' r='2'/></svg></span>Heel Amsterdam</h2><div class='plgrid'><div class='plcard total' style='--c:var(--group)'><h3><span class='dot'></span>Alle podia</h3><div class='meta'>811 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div></div><h2 style='--gc:#7209b7'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><rect x='5' y='3' width='14' height='18' rx='2'/><circle cx='12' cy='14' r='3.5'/><circle cx='12' cy='7.5' r='1.3'/></svg></span>Muziekpodia</h2><div class='plgrid'><div class='plcard' style='--c:#f72585'><h3><span class='dot'></span>Paradiso</h3><div class='meta'>219 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#4361ee'><h3><span class='dot'></span>Melkweg</h3><div class='meta'>143 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#8e008b'><h3><span class='dot'></span>Tolhuistuin</h3><div class='meta'>71 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#560bad'><h3><span class='dot'></span>Bitterzoet</h3><div class='meta'>25 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#4cc9f0'><h3><span class='dot'></span>Q-Factory</h3><div class='meta'>19 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div></div><h2 style='--gc:#3f37c9'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M4 20V10l8-5 8 5v10M4 20h16'/></svg></span>Grote zalen</h2><div class='plgrid'><div class='plcard' style='--c:#3a0ca3'><h3><span class='dot'></span>AFAS Live</h3><div class='meta'>44 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#4895ef'><h3><span class='dot'></span>Ziggo Dome</h3><div class='meta'>38 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#f72585'><h3><span class='dot'></span>Gashouder</h3><div class='meta'>10 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div></div><h2 style='--gc:#b5179e'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 6c.4 3.3 2.7 5.6 6 6-3.3.4-5.6 2.7-6 6-.4-3.3-2.7-5.6-6-6 3.3-.4 5.6-2.7 6-6z'/><path d='M18 2.5c.2 1.4 1.1 2.3 2.5 2.5-1.4.2-2.3 1.1-2.5 2.5-.2-1.4-1.1-2.3-2.5-2.5 1.4-.2 2.3-1.1 2.5-2.5z'/><path d='M18.5 15.5c.15 1 .85 1.85 2 2-1.15.15-1.85 1-2 2-.15-1-.85-1.85-2-2 1.15-.15 1.85-1 2-2z'/></svg></span>Clubs</h2><div class='plgrid'><div class='plcard' style='--c:#f72585'><h3><span class='dot'></span>Garage Noord</h3><div class='meta'>8 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#5c008b'><h3><span class='dot'></span>Shelter</h3><div class='meta'>40 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#b5179e'><h3><span class='dot'></span>Lofi</h3><div class='meta'>18 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#3f37c9'><h3><span class='dot'></span>RAUM</h3><div class='meta'>13 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div></div><h2 style='--gc:#1fa2cc'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10 17V5l9-2v12'/><circle cx='7.5' cy='17.5' r='2.5'/><circle cx='16.5' cy='15.5' r='2.5'/></svg></span>Kleine podia</h2><div class='plgrid'><div class='plcard' style='--c:#7209b7'><h3><span class='dot'></span>Cinetol</h3><div class='meta'>32 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#2e005d'><h3><span class='dot'></span>OCCII</h3><div class='meta'>14 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#b5179e'><h3><span class='dot'></span>De Nieuwe Anita</h3><div class='meta'>52 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div><div class='plcard' style='--c:#4895ef'><h3><span class='dot'></span>Bimhuis</h3><div class='meta'>65 optredens in 90 dagen</div><div class='btns'><span class='plbtn off'><span class='ic'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='9'/><path d='M7.5 9.8c3-1 6.6-.7 9.1.8M8 12.9c2.5-.7 5.2-.4 7.3.8M8.6 15.8c2-.5 4-.3 5.6.6'/></svg></span>komende 90 dagen · volgt nog</span></div></div></div></main><script>const _on = document.querySelector('nav.groups a.on'); if (_on) _on.parentNode.scrollLeft = _on.offsetLeft - 12;</script></body></html>
