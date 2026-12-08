@@ -70,7 +70,7 @@ nav.groups a.nohit{opacity:.4}
 .who{font-size:12px;color:var(--muted);overflow-wrap:anywhere;display:flex;gap:5px;align-items:flex-start;margin-top:3px}
 .who .ic{margin-top:1px}.who.tracksline{color:var(--blue);font-weight:700}
 .who b{color:var(--accent);font-weight:700}
-.day h2{color:var(--muted)}
+.day h2{color:var(--muted);flex-wrap:wrap;gap:4px}.day h2 .mon{text-transform:none}.day h2 .dlabel{white-space:nowrap}
 .noresult{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
 dialog{border:none;border-radius:16px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px rgba(36,11,94,.35)}
 dialog::backdrop{background:rgba(36,11,94,.45)}
@@ -160,13 +160,15 @@ dialog .actions a.alt:hover{background:color-mix(in srgb,var(--group,var(--prima
 .month{grid-template-columns:1fr;gap:8px}.mhead,.mday.other,.mday.emptyday{display:none}
 .mday{min-height:0}.mnum .mdow{display:inline;text-transform:uppercase;font-size:12px;color:var(--muted)}
 .mitem{padding:6px}.mitem .thumb{width:44px;height:44px}.mtext{font-size:14px}.mvenue{display:block;flex-basis:100%;font-size:12px;font-weight:600}
-.mtitle{white-space:normal}header.top{position:static}.day .cards{grid-template-columns:1fr;gap:8px}
+.mtitle{white-space:normal}header.top{position:sticky;transition:none;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}body[data-page="playlists.html"] header.top{position:static}
+.plfilters{position:sticky;top:0;z-index:10;margin:0 -12px;padding:10px 12px 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.day .cards{grid-template-columns:1fr;gap:8px}
 .card{display:flex;align-items:stretch}.card .img{width:116px;flex:none;aspect-ratio:auto;min-height:96px}
 .card .img .ph{font-size:13px;padding:8px}.card .img .so{top:auto;bottom:6px;right:auto;left:6px;font-size:10px}
 .card .body{padding:9px 11px;min-width:0}.title{font-size:15px}.week{padding-top:8px}
 .playlists{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.playlists a{white-space:nowrap}}
 /* mobiel: periode, knoppen (scrollen), venues (scrollen), zoeken */
-@media (max-width:700px){.hwrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch}html,body{overflow-x:hidden}.hwrap>.chips,.hwrap>nav.groups,.hwrap>.brand{flex:none;flex-basis:auto}.brand{align-self:flex-start}.bar{display:contents}
+@media (max-width:700px){.hwrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch}html,body{overflow-x:clip}.hwrap>.chips,.hwrap>nav.groups,.hwrap>.brand{flex:none;flex-basis:auto}.brand{align-self:flex-start}.bar{display:contents}
 .brand{order:-1}nav.groups{order:0;scrollbar-width:none}
 .weeklabel{order:1;min-width:0;text-align:left;font-size:16px;padding:12px 0 0}
 .controls{order:2;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
@@ -338,7 +340,8 @@ function renderWeek(grid) {
   for (let i = from; i < 7; i++) {
     const day = addDays(week, i), key = dkey(day);
     const col = el('section', 'day' + (key === todayKey ? ' today' : '') + (key < todayKey ? ' past' : ''));
-    col.append(el('h2', null, `${DAYS[i]} ${day.getDate()}`));
+    const h2 = el('h2', null, `${DAYS[i]} ${day.getDate()} `); h2.append(el('span', 'mon', MONTHS[day.getMonth()]));
+    const lbl = el('span', 'dlabel'); lbl.append(...h2.childNodes); h2.append(lbl); col.append(h2);
     const cards = el('div','cards');
     const shows = SHOWS.filter(s => s.date === key && matches(s));
     shows.forEach(s => cards.append(card(s))); total += shows.length;
@@ -437,11 +440,16 @@ $('#prev').onclick = () => go(-1);
 $('#next').onclick = () => go(1);
 // Bij de lopende week/maand naar vandaag scrollen (voorbije dagen blijven erboven staan).
 // Alleen als de dagen onder elkaar staan (telefoon, smal scherm) of in de maandweergave.
+function stickHeader() {
+  const h = document.querySelector('header.top'), lab = $('#weeklabel');
+  h.style.top = matchMedia('(max-width:700px)').matches ? `-${Math.max(0, lab.offsetTop + 4)}px` : '';
+}
+stickHeader(); addEventListener('resize', stickHeader);
 function scrollToToday() {
   const t = [...document.querySelectorAll('#week .day:not(.past), #week .mday:not(.past):not(.other)')].find(e => e.offsetParent);
   if (!t || (view !== 'month' && !matchMedia('(max-width:1100px)').matches)) return;
   const header = document.querySelector('header.top');
-  const offset = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+  const offset = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight + (parseFloat(header.style.top) || 0) : 0;
   const y = t.getBoundingClientRect().top + window.scrollY - offset - 10;
   const firstDay = [...document.querySelectorAll('#week .day, #week .mday')].find(e => e.offsetParent);
   const top = firstDay ? firstDay.getBoundingClientRect().top + window.scrollY - offset - 10 : 0;
@@ -535,6 +543,34 @@ document.addEventListener('keydown', e => { if ($('#detail').open || e.target.ta
   if (e.key === 'ArrowLeft' && !$('#prev').disabled) $('#prev').click(); if (e.key === 'ArrowRight' && !$('#next').disabled) $('#next').click(); });
 render();
 if (!fromHash) requestAnimationFrame(scrollToToday);
+
+// Telefoon: horizontaal vegen over de agenda = vorige/volgende week, weekend of maand.
+// (De knoppenrijen bovenaan scrollen gewoon zijwaarts; die vallen hier buiten.)
+(() => {
+  const area = $('#week');
+  let x0 = null, y0 = 0, t0 = 0;
+  area.addEventListener('touchstart', e => {
+    if (e.touches.length !== 1 || $('#detail').open) { x0 = null; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, {passive: true});
+  area.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = null;
+    if (Math.abs(dx) < 70 || Math.abs(dx) < 1.8 * Math.abs(dy) || Date.now() - t0 > 900) return;
+    const dir = dx < 0 ? 1 : -1;
+    if (!step(dir)) return;                      // geen periode meer in die richting
+    go(dir);
+    // nieuwe periode vanaf het begin tonen (of vanaf vandaag), met een korte schuifbeweging
+    const header = document.querySelector('header.top');
+    const off = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight + (parseFloat(header.style.top) || 0) : 0;
+    const top = area.getBoundingClientRect().top + window.scrollY - off;
+    if (window.scrollY > top) window.scrollTo({top, behavior: 'instant'});
+    scrollToToday();
+    area.animate([{transform: `translateX(${dir * 40}px)`, opacity: .3}, {transform: 'none', opacity: 1}],
+                 {duration: 220, easing: 'ease-out'});
+  }, {passive: true});
+})();
 </script>
-<!-- bijgewerkt 08-12-2026 10:10, periode 07-12-2026 t/m 07-03-2027 -->
+<!-- bijgewerkt 08-12-2026 10:24, periode 07-12-2026 t/m 07-03-2027 -->
 </body></html>
