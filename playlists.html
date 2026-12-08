@@ -114,6 +114,13 @@ dialog .artist .name{display:inline-flex;align-items:center;gap:6px}dialog .arti
 dialog .none{font-size:13px;color:var(--muted);margin-top:4px}
 dialog .actions{display:flex;gap:8px;margin-top:14px}
 dialog .actions{flex-wrap:wrap}
+dialog .actions button.share{flex:0 0 auto;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:700;padding:11px 16px;border-radius:7px;background:transparent;color:var(--head);border:1.5px solid var(--group,var(--primary));cursor:pointer}
+dialog .actions button.share:hover{background:color-mix(in srgb,var(--group,var(--primary)) 12%,transparent)}
+.sharemenu{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sharemenu a,.sharemenu button{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;font-weight:650;padding:7px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--head);text-decoration:none;cursor:pointer}
+.sharemenu a:hover,.sharemenu button:hover{border-color:var(--group,var(--primary))}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:all .25s;background:var(--head);color:#fff;padding:10px 16px;border-radius:9px;font-size:14px;font-weight:600;z-index:100;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 dialog .actions a{flex:1;min-width:180px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;padding:11px;border-radius:7px;background:var(--primary);color:#fff;border:1.5px solid var(--primary)}
 dialog .actions a.alt{background:transparent;color:var(--head);border-color:var(--group,var(--primary))}
 dialog .actions a.alt:hover{background:color-mix(in srgb,var(--group,var(--primary)) 12%,transparent)}
