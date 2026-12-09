@@ -684,8 +684,7 @@ document.querySelectorAll('nav.groups a, .mininav a').forEach(a => a.onclick = e
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
   e.preventDefault();
   const href = a.getAttribute('href').split('#')[0];
-  const venues = href.endsWith('playlists.html') && selected.size ? `&venues=${encodeURIComponent([...selected].join('|'))}` : '';
-  location.href = href + `#v=${view}&d=${periodKey()}` + venues;
+  location.href = href + `#v=${view}&d=${periodKey()}`;     // venuefilter gaat niet mee naar de Playlists-tab
 });
 // meegekregen uit de link: #v=maand&d=2026-12-01 en/of #q=zoekterm (Enter in andere groep)
 const hashParam = k => decodeURIComponent((location.hash.match(new RegExp('[#&]' + k + '=([^&]*)')) || [])[1] || '');
@@ -736,5 +735,5 @@ else if (!fromHash) requestAnimationFrame(scrollToToday);
   }, {passive: true});
 })();
 </script>
-<!-- bijgewerkt 09-12-2026 15:56, periode 09-12-2026 t/m 09-03-2027 -->
+<!-- bijgewerkt 09-12-2026 16:07, periode 09-12-2026 t/m 09-03-2027 -->
 <footer class='foot wrap'>Avondprogramma houdt anonieme bezoekersstatistieken bij met GoatCounter: zonder cookies en zonder persoonsgegevens.</footer></body></html>
