@@ -121,6 +121,28 @@ dialog .meta .soldtxt{color:var(--magenta);font-weight:700}
 dialog .also{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin:-4px 0 10px}
 dialog .artist .name{display:inline-flex;align-items:center;gap:6px}dialog .artist{border-top-color:var(--soft)}
 dialog .none{font-size:13px;color:var(--muted);margin-top:4px}
+dialog .reportrow{display:flex;justify-content:flex-end;margin-top:4px}
+dialog .reportlink{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:4px 2px;min-height:28px;color:var(--muted);
+  font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:2px}dialog .reportlink:hover{color:var(--head)}
+dialog .report{margin-top:8px;border-top:1px dashed var(--soft2);padding-top:12px;display:flex;flex-direction:column;gap:11px}
+dialog .report .rhead{font-weight:700;color:var(--head)}
+dialog .rchips{display:flex;flex-wrap:wrap;gap:6px}
+dialog .rchip{min-height:34px;padding:0 12px;border-radius:999px;border:1.5px solid var(--soft2);background:var(--panel);color:var(--head);font:inherit;font-size:12px;cursor:pointer}
+dialog .rchip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+dialog .rlabel{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--head)}
+dialog .rlabel input,dialog .rlabel textarea{border:1.5px solid var(--line);border-radius:7px;padding:9px 10px;font:inherit;font-size:13px;font-weight:400;color:var(--ink);resize:vertical}
+dialog .rlabel input:focus,dialog .rlabel textarea:focus{outline:2px solid var(--soft2);border-color:var(--blue)}
+dialog .rfacts{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--muted)}
+dialog .rfacts .rfh{font-weight:650;color:var(--ink);margin-bottom:6px}
+dialog .rgrid{display:grid;grid-template-columns:130px minmax(0,1fr);row-gap:3px;margin-bottom:6px}dialog .rgrid .v{color:var(--ink);overflow-wrap:anywhere}
+dialog .rerr{font-size:12.5px;color:var(--magenta);font-weight:600}dialog .rerr:empty{display:none}
+dialog .rbtns{display:flex;gap:8px;justify-content:flex-end}
+dialog .rcancel,dialog .rsend{min-height:40px;padding:0 15px;border-radius:7px;font:inherit;cursor:pointer}
+dialog .rcancel{border:1.5px solid var(--primary);background:transparent;color:var(--head)}
+dialog .rsend{border:0;background:var(--primary);color:#fff;font-weight:600}dialog .rsend:disabled{background:#b8a6e8;cursor:not-allowed}
+dialog .rdone{display:flex;align-items:flex-start;gap:10px;margin-top:8px;background:var(--soft);border-radius:8px;padding:10px 12px;color:var(--head);font-size:13px}
+dialog .rdone .ic{margin-top:2px}
+@media (max-width:640px){dialog .rgrid{grid-template-columns:1fr}dialog .rgrid .v{margin-bottom:4px}dialog .rchip{min-height:38px}dialog .rsend{flex:1;min-height:46px}}
 dialog .sclink{display:flex;width:fit-content;align-items:center;gap:6px;margin-top:6px;font-size:13.5px;font-weight:650;color:var(--head);
   text-decoration:none;padding:5px 10px;border:1.5px solid var(--group,var(--primary));border-radius:7px}
 dialog .sclink:hover{background:var(--soft)}dialog .sclink .ic{width:16px;height:16px}
