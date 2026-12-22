@@ -53,6 +53,15 @@ nav.groups a .gic{display:inline-flex;margin-right:7px;font-size:16px;color:var(
 .chip:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .chip.on{background:var(--c);color:var(--fg)}
 nav.groups a.nohit{opacity:.4}
+.gchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding-bottom:12px}
+.glabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-right:4px}
+.gchip{font:inherit;font-size:13px;padding:4px 11px;min-height:30px;border-radius:999px;border:1.5px solid var(--soft2);background:var(--panel);color:var(--head);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.gchip:hover{border-color:var(--primary)}.gchip[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.gchip .gn{font-size:11px;font-weight:700;color:var(--muted)}.gchip[aria-pressed=true] .gn{color:var(--soft)}.gchip.none{opacity:.45}
+.title .ginl{display:none;font-weight:400;font-size:12px;color:var(--muted);white-space:nowrap}
+.who.gline{color:var(--muted)}
+dialog .gtag{font:inherit;font-size:11px;font-weight:650;color:var(--primary);background:var(--soft);border:0;border-radius:999px;padding:2px 9px;margin-left:6px;cursor:pointer}
+dialog .meta .gtag{margin-left:0}dialog .gtag:hover{background:var(--soft2)}
 .chipreset{border:none;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:4px 6px}
 .playlists{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
 .playlists a{font-size:12px;font-weight:650;text-decoration:none;padding:5px 10px;border-radius:6px;background:transparent;border:1.5px solid var(--c,var(--primary));color:var(--head);display:inline-flex;align-items:center;gap:6px}
@@ -168,7 +177,7 @@ dialog .actions a.alt:hover{background:color-mix(in srgb,var(--group,var(--prima
 
 .viewtoggle{display:flex;gap:6px}
 .controls{display:contents}
-.hwrap{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:32px}.hwrap>.bar,.hwrap>.chips{flex-basis:100%}
+.hwrap{display:flex;flex-wrap:wrap;align-items:flex-end;column-gap:32px}.hwrap>.bar,.hwrap>.chips,.hwrap>.gchips{flex-basis:100%}
 .hwrap>nav.groups{flex:1;min-width:0}
 .brand{display:inline-flex;align-items:center;gap:12px;padding:12px 0 6px;text-decoration:none;color:var(--head);flex:none}
 .brand .bicon svg{width:44px;height:44px;display:block}
@@ -243,13 +252,15 @@ body.playing main{padding-bottom:110px}
 .card{display:flex;align-items:stretch}.card .img{width:116px;flex:none;aspect-ratio:auto;min-height:96px}
 .card .img .ph{font-size:13px;padding:8px}.card .img .so{top:auto;bottom:6px;right:auto;left:6px;font-size:10px}
 .card .body{padding:9px 11px;min-width:0}.title{font-size:15px}.week{padding-top:8px}
+.title .ginl{display:inline}.who.gline{display:none}
+.gchips{order:4;flex-wrap:nowrap;overflow-x:auto;padding:0 12px 8px;margin:0 -12px;scrollbar-width:none}.gchip{flex:none;white-space:nowrap}.glabel{display:none}
 .playlists{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.playlists a{white-space:nowrap}}
 /* mobiel: periode, knoppen (scrollen), venues (scrollen), zoeken */
-@media (max-width:700px){.hwrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch}html,body{overflow-x:clip}.hwrap>.chips,.hwrap>nav.groups,.hwrap>.brand{flex:none;flex-basis:auto}.brand{align-self:flex-start}.bar{display:contents}
+@media (max-width:700px){.hwrap{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch}html,body{overflow-x:clip}.hwrap>.chips,.hwrap>.gchips,.hwrap>nav.groups,.hwrap>.brand{flex:none;flex-basis:auto}.brand{align-self:flex-start}.bar{display:contents}
 .brand{order:-1}nav.groups{order:0;scrollbar-width:none}
 .weeklabel{order:1;min-width:0;text-align:left;font-size:16px;padding:12px 0 0}
 .controls{order:2;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:8px 0;margin:0 -12px;padding-left:12px;padding-right:12px;scrollbar-width:none}
-.controls::-webkit-scrollbar,.chips::-webkit-scrollbar,nav.groups::-webkit-scrollbar{display:none}
+.controls::-webkit-scrollbar,.chips::-webkit-scrollbar,.gchips::-webkit-scrollbar,nav.groups::-webkit-scrollbar{display:none}
 .controls .weeknav,.controls .viewtoggle{flex:none}.controls button{white-space:nowrap}
 .chips{order:3;flex-wrap:nowrap;overflow-x:auto;padding:0 12px 8px;margin:0 -12px;scrollbar-width:none}
 .chip{flex:none;white-space:nowrap}
